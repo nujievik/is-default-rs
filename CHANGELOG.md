@@ -6,7 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [1.1.1] - 2026-11-23
+## [1.1.2] - 2026-12-02
+
+### Changed
+- New Cell impl for `T: Default + IsDefault`.
+
+### Fixed
+- Slice impl to match `<slice as Default>` impl.
+
+
+## [1.1.1] - 2026-11-23 [YANKED]
 
 ### Added
 - Feature `alloc` for no_std alloc types.
@@ -19,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cow impl to match `<Cow as Default>` impl.
 
 
-## [1.0.4] - 2026-10-17
+## [1.0.4] - 2026-10-17 [YANKED]
 
 ### Added
 - is_default fn.
@@ -28,19 +37,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Move Option impl to core module.
 
 
-## [1.0.3] - 2026-09-08
+## [1.0.3] - 2026-09-08 [YANKED]
 
 ### Changed
 - Update syn dependency.
 
 
-## [1.0.2] - 2026-09-07
+## [1.0.2] - 2026-09-07 [YANKED]
 
 ### Changed
 - README.md.
 
 
-## [1.0.1] - 2026-09-07
+## [1.0.1] - 2026-09-07 [YANKED]
 
 ### Removed
 - via_default_eq feature.

@@ -16,7 +16,7 @@ pub use is_default_derive::IsDefault;
 pub trait IsDefault {
     /// Returns `true` if `self` is equal to the default value for its type.
     ///
-    /// Implementations must ensure that the condition `self == &Self::default()` holds.
+    /// Implementations must ensure that `&self == &Self::default()` holds true.
     fn is_default(&self) -> bool;
 }
 
