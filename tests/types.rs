@@ -109,7 +109,6 @@ test_borrowed!(c_str, c""; c"x");
 test!(option, Option::<u8>, None::<u8>; Some(0u8));
 test!(duration, Duration, Duration::ZERO; Duration::new(1, 0));
 
-test!(slice, &[u8], &[0u8]; &[1u8]);
 test!(array, [u8; 0], [0u8]; [1u8]);
 
 macro_rules! test_tuple {

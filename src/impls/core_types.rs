@@ -130,20 +130,20 @@ impl IsDefault for Duration {
     }
 }
 
-impl<T> IsDefault for [T]
-where
-    T: IsDefault,
-{
-    /// Returns `true` if:
-    /// - slice is empty
-    /// - all slice elements is default
+impl<T> IsDefault for [T] {
+    /// Returns `true` if slice is empty.
+    /// ```
+    /// use is_default::IsDefault;
+    ///
+    /// let empty: &[u8] = &[];
+    /// assert!(empty.is_default());
+    ///
+    /// let not_empty: &[u8] = &[0];
+    /// assert!(!not_empty.is_default());
+    /// ```
     #[inline]
     fn is_default(&self) -> bool {
-        if self.is_empty() {
-            true
-        } else {
-            self.iter().all(|x| x.is_default())
-        }
+        self.is_empty()
     }
 }
 
@@ -153,10 +153,23 @@ where
 {
     /// Returns `true`:
     /// - for array [T; 0]
-    /// - if all array elements is default
+    /// - if all array elements has default value
+    ///
+    /// ```
+    /// use is_default::IsDefault;
+    ///
+    /// let empty: [u8; 0] = [];
+    /// assert!(empty.is_default());
+    ///
+    /// let not_empty: [u8; 1] = [0];
+    /// assert!(not_empty.is_default());
+    ///
+    /// let not_default: [u8; 1] = [1];
+    /// assert!(!not_default.is_default());
+    /// ```
     #[inline]
     fn is_default(&self) -> bool {
-        self.as_slice().is_default()
+        self.iter().all(T::is_default)
     }
 }
 
