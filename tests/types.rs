@@ -266,4 +266,28 @@ mod std_types {
         c.set_position(1);
         assert!(!c.is_default());
     }
+
+    #[test]
+    fn cell_restores_value_on_panic_in_is_default() {
+        use core::cell::Cell;
+        use std::panic::{self, AssertUnwindSafe};
+
+        #[derive(Debug, Default, PartialEq)]
+        struct PanicOnIsDefault(u8);
+
+        impl IsDefault for PanicOnIsDefault {
+            fn is_default(&self) -> bool {
+                panic!("simulated panic");
+            }
+        }
+
+        let cell = Cell::new(PanicOnIsDefault(11));
+
+        let result = panic::catch_unwind(AssertUnwindSafe(|| {
+            cell.is_default();
+        }));
+
+        assert!(result.is_err());
+        assert_eq!(cell.into_inner(), PanicOnIsDefault(11));
+    }
 }

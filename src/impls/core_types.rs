@@ -3,6 +3,7 @@ use core::{
     cell::{Cell, OnceCell, Ref, RefCell, RefMut},
     ffi::CStr,
     marker::PhantomPinned,
+    mem::ManuallyDrop,
     num::Wrapping,
     sync::atomic::{
         AtomicBool, AtomicI8, AtomicI16, AtomicI32, AtomicI64, AtomicIsize, AtomicU8, AtomicU16,
@@ -105,12 +106,38 @@ once_impl!(OnceCell);
 
 impl<T> IsDefault for Cell<T>
 where
-    T: Copy + IsDefault,
+    T: Default + IsDefault,
 {
     /// Returns `true` if the inner value is default.
+    /// ```
+    /// use core::cell::Cell;
+    /// use is_default::IsDefault;
+    ///
+    /// assert!(Cell::new(0).is_default());
+    /// assert!(!Cell::new(1).is_default());
+    /// ```
     #[inline]
     fn is_default(&self) -> bool {
-        self.get().is_default()
+        struct Guard<'a, T> {
+            cell: &'a Cell<T>,
+            val: ManuallyDrop<T>,
+        }
+
+        impl<T> Drop for Guard<'_, T> {
+            #[inline]
+            fn drop(&mut self) {
+                // SAFETY: `self.val` don't use after drop.
+                let val = unsafe { ManuallyDrop::take(&mut self.val) };
+                self.cell.set(val);
+            }
+        }
+
+        let guard = Guard {
+            cell: self,
+            val: ManuallyDrop::new(self.take()),
+        };
+
+        guard.val.is_default()
     }
 }
 
